@@ -1,0 +1,7 @@
+# Ignore vendored dependencies in backend
+/backend/vendor/
+
+# Optional: ignore local editor and OS files
+.DS_Store
+.vscode/
+/frontend/node_modules/
