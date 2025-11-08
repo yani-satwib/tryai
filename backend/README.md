@@ -148,6 +148,72 @@ The service uses three Docker components:
    - Persistent volume for data storage
 
 ### Environment Variables
+```
+MONGODB_URI=mongodb://localhost:27017
+MONGODB_DATABASE=userdb
+SERVER_PORT=8080
+ENVIRONMENT=development
+LOG_LEVEL=info
+```
+
+### Logging Configuration
+
+The application uses structured logging with Logrus. Log levels can be configured through environment variables or programmatically.
+
+#### Available Log Levels (from most to least verbose):
+- trace
+- debug
+- info (default)
+- warn
+- error
+- fatal
+- panic
+
+#### Setting Log Level
+
+1. Through environment variable:
+   ```
+   LOG_LEVEL=debug
+   ```
+
+2. Programmatically:
+   ```go
+   logrus.SetLevel(logrus.DebugLevel)
+   ```
+
+#### Log Formats
+
+1. JSON Format (default):
+   ```json
+   {
+     "level": "info",
+     "msg": "Success",
+     "request_id": "123e4567-e89b-12d3-a456-426614174000",
+     "client_ip": "127.0.0.1",
+     "method": "GET",
+     "path": "/api/v1/users",
+     "status_code": 200,
+     "duration": "1.234s"
+   }
+   ```
+
+2. Text Format (for development):
+   ```go
+   logrus.SetFormatter(&logrus.TextFormatter{
+       FullTimestamp: true,
+   })
+   ```
+
+#### Custom Fields
+Common fields included in logs:
+- request_id: Unique identifier for each request
+- client_ip: Client's IP address
+- method: HTTP method
+- path: Request path
+- status_code: Response status code
+- duration: Request processing time
+- user_agent: Client's user agent
+- size: Response size
 
 | Variable | Description | Default |
 |----------|-------------|---------|

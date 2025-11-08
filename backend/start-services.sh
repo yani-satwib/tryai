@@ -23,14 +23,14 @@ check_container() {
 
 # Stop existing containers if they exist
 echo -e "${YELLOW}Checking for existing containers...${NC}"
-if check_container "sampleapp-backend" || check_container "sampleapp-mongodb"; then
+if check_container "backend-backend" || check_container "backend-mongodb"; then
     echo "Stopping existing containers..."
     docker-compose down
 fi
 
 # Remove existing volumes if they exist
 echo -e "${YELLOW}Cleaning up old volumes...${NC}"
-docker volume rm sampleapp_mongodb_data 2>/dev/null || true
+docker volume rm backend_mongodb_data 2>/dev/null || true
 
 # Build and start the containers
 echo -e "${YELLOW}Building and starting services...${NC}"

@@ -1,0 +1,144 @@
+swagger: "2.0"
+info:
+  title: User Management API
+  description: API for managing users in the sample application
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: support@example.com
+basePath: /api/v1
+schemes:
+  - http
+  - https
+consumes:
+  - application/json
+produces:
+  - application/json
+
+definitions:
+  User:
+    type: object
+    required:
+      - userId
+      - username
+      - avatar
+    properties:
+      userId:
+        type: string
+        example: "123e4567-e89b-12d3-a456-426614174000"
+      username:
+        type: string
+        example: "john_doe"
+      avatar:
+        type: string
+        example: "https://example.com/avatars/john_doe.jpg"
+      createdAt:
+        type: string
+        format: date-time
+      updatedAt:
+        type: string
+        format: date-time
+  
+  CreateUserRequest:
+    type: object
+    required:
+      - username
+      - avatar
+    properties:
+      username:
+        type: string
+        minLength: 3
+        maxLength: 50
+        example: "john_doe"
+      avatar:
+        type: string
+        example: "https://example.com/avatars/john_doe.jpg"
+  
+  Error:
+    type: object
+    properties:
+      error:
+        type: string
+        example: "User not found"
+
+paths:
+  /users:
+    get:
+      tags:
+        - users
+      summary: List all users
+      description: Returns a list of all users in the system
+      operationId: listUsers
+      responses:
+        200:
+          description: List of users
+          schema:
+            type: object
+            properties:
+              users:
+                type: array
+                items:
+                  $ref: "#/definitions/User"
+        500:
+          description: Internal server error
+          schema:
+            $ref: "#/definitions/Error"
+    
+    post:
+      tags:
+        - users
+      summary: Create a new user
+      description: Creates a new user in the system
+      operationId: createUser
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: "#/definitions/CreateUserRequest"
+      responses:
+        201:
+          description: User created successfully
+          schema:
+            type: object
+            properties:
+              user:
+                $ref: "#/definitions/User"
+        400:
+          description: Invalid request
+          schema:
+            $ref: "#/definitions/Error"
+        500:
+          description: Internal server error
+          schema:
+            $ref: "#/definitions/Error"
+
+  /users/{id}:
+    get:
+      tags:
+        - users
+      summary: Get user by ID
+      description: Returns a single user by ID
+      operationId: getUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: string
+          description: The ID of the user
+      responses:
+        200:
+          description: User found
+          schema:
+            type: object
+            properties:
+              user:
+                $ref: "#/definitions/User"
+        404:
+          description: User not found
+          schema:
+            $ref: "#/definitions/Error"
+        500:
+          description: Internal server error
+          schema:
+            $ref: "#/definitions/Error"

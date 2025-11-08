@@ -2,7 +2,6 @@ package config
 
 import (
 	"os"
-	"strconv"
 )
 
 type Config struct {
@@ -11,7 +10,7 @@ type Config struct {
 }
 
 type ServerConfig struct {
-	Port      string
+	Port        string
 	Environment string
 }
 

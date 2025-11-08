@@ -3,12 +3,19 @@ package main
 import (
 	"context"
 	"log"
+	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
 	"time"
 
 	"github.com/gin-gonic/gin"
+
+	"sampleApp/backend/internal/api"
+	"sampleApp/backend/internal/api/handlers"
+	"sampleApp/backend/internal/config"
+	"sampleApp/backend/internal/repository/mongodb"
+	"sampleApp/backend/internal/service"
 )
 
 func main() {

@@ -1,4 +1,4 @@
-FROM golang:1.21-alpine AS builder
+FROM golang:1.25-alpine AS builder
 
 WORKDIR /app
 
@@ -22,6 +22,9 @@ WORKDIR /app
 # Copy binary from builder
 COPY --from=builder /app/main .
 COPY --from=builder /app/.env .
+
+# Copy API documentation
+COPY api-docs/ ./api-docs/
 
 # Expose port
 EXPOSE 8080

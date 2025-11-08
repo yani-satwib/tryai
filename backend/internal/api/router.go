@@ -13,6 +13,10 @@ func SetupRoutes(r *gin.Engine, userHandler *handlers.UserHandler) {
 	r.Use(middleware.RequestID())
 	r.Use(middleware.Logger())
 
+	// Serve Swagger UI
+	r.Static("/swagger", "./api-docs/swagger-ui")
+	r.StaticFile("/swagger/swagger.yaml", "./api-docs/swagger.yaml")
+
 	// API v1 routes
 	v1 := r.Group("/api/v1")
 	{

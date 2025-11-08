@@ -28,14 +28,14 @@ function Test-Container {
 
 # Stop existing containers if they exist
 Write-Host "${Yellow}Checking for existing containers...${Reset}"
-if (Test-Container "sampleapp-backend" -or Test-Container "sampleapp-mongodb") {
+if (Test-Container "backend-backend" -or Test-Container "backend-mongodb") {
     Write-Host "Stopping existing containers..."
     docker-compose down
 }
 
 # Remove existing volumes if they exist
 Write-Host "${Yellow}Cleaning up old volumes...${Reset}"
-docker volume rm sampleapp_mongodb_data 2>$null
+docker volume rm backend_mongodb_data 2>$null
 
 # Build and start the containers
 Write-Host "${Yellow}Building and starting services...${Reset}"

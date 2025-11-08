@@ -47,7 +47,7 @@ fi
 
 # Clean up MongoDB data
 echo "Cleaning MongoDB data..."
-docker volume rm sampleapp_mongodb_data 2>/dev/null || true
+docker volume rm backend_mongodb_data 2>/dev/null || true
 
 # Kill any existing debug processes
 if [ "$DB_ONLY" = false ]; then

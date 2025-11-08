@@ -2,6 +2,7 @@ version: '3.8'
 
 services:
   backend:
+    container_name: backend-backend
     build:
       context: .
       dockerfile: Dockerfile
@@ -10,11 +11,12 @@ services:
     depends_on:
       - mongodb
     environment:
-      - MONGODB_URI=mongodb://app_user:app_password@mongodb:27017/userdb
+      - MONGODB_URI=mongodb://app_user:app_password@backend-mongodb:27017/userdb
     networks:
       - app-network
 
   mongodb:
+    container_name: backend-mongodb
     build:
       context: ./docker/mongodb
       dockerfile: Dockerfile

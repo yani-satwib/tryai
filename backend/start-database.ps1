@@ -19,7 +19,7 @@ try {
 }
 
 # Stop existing MongoDB container if it exists
-if (docker ps -a --format '{{.Names}}' | Select-String -Pattern "^sampleapp-mongodb$") {
+if (docker ps -a --format '{{.Names}}' | Select-String -Pattern "^backend-mongodb$") {
     Write-Host "Stopping existing MongoDB container..."
     docker-compose stop mongodb
     docker-compose rm -f mongodb
@@ -36,7 +36,7 @@ $maxAttempts = 30
 
 while ($attempt -le $maxAttempts) {
     try {
-        docker exec sampleapp-mongodb mongosh --eval "db.adminCommand('ping')" | Out-Null
+        docker exec backend-mongodb mongosh --eval "db.adminCommand('ping')" | Out-Null
         Write-Host "${Green}MongoDB is up and running!${Reset}"
         Write-Host "${Green}MongoDB available at: mongodb://localhost:27017${Reset}"
         exit 0
