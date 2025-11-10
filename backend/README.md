@@ -339,5 +339,15 @@ Common fields included in logs:
    - Verify authentication
    - Check server logs
 
+### Run backend
+Run in Docker mode (default):
+./start-backend.sh                        # Uses Docker Compose
+./start-backend.sh -m docker              # Explicit Docker mode
+
+Run in local mode:
+./start-backend.sh -m local               # Run locally
+./start-backend.sh -m local -p 3000       # Run on different port
+./start-backend.sh -m local --build-only  # Just build, don't run
+
 ## License
 [MIT License](LICENSE)

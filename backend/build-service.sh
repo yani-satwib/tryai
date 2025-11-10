@@ -47,12 +47,25 @@ check_requirements() {
     if ! command -v docker &> /dev/null; then
         error_exit "Docker is not installed or not in PATH"
     fi
+
+    if ! command -v swag &> /dev/null; then
+        echo -e "${YELLOW}⚠️  swag is not installed, installing...${NC}"
+        if ! go install github.com/swaggo/swag/cmd/swag@latest; then
+            error_exit "Failed to install swag"
+        fi
+    fi
 }
 
 echo -e "${BLUE}🚀 Building backend service...${NC}"
 
 # Check requirements
 check_requirements
+
+# Generate Swagger documentation
+echo -e "${YELLOW}📚 Generating Swagger documentation...${NC}"
+if ! swag init -g cmd/api/main.go -o docs; then
+    error_exit "Failed to generate Swagger documentation"
+fi
 
 # Build Go application locally first to catch any build errors
 echo -e "${YELLOW}🔨 Building Go application...${NC}"
@@ -85,6 +98,6 @@ echo -e "\n${YELLOW}📝 Next steps:${NC}"
 echo -e "${YELLOW}  1. Run the container:${NC}"
 echo -e "     docker run -p 8080:8080 ${FULL_IMAGE_NAME}"
 echo -e "${YELLOW}  2. Access API documentation:${NC}"
-echo -e "     http://localhost:8080/swagger"
+echo -e "     http://localhost:8080/apidocs/index.html"
 echo -e "${YELLOW}  3. Push to registry (if needed):${NC}"
 echo -e "     docker push ${FULL_IMAGE_NAME}"

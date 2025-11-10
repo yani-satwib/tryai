@@ -2,6 +2,8 @@ package api
 
 import (
 	"github.com/gin-gonic/gin"
+	"github.com/swaggo/gin-swagger"
+	"github.com/swaggo/files"
 
 	"sampleApp/backend/internal/api/handlers"
 	"sampleApp/backend/internal/api/middleware"
@@ -13,9 +15,8 @@ func SetupRoutes(r *gin.Engine, userHandler *handlers.UserHandler) {
 	r.Use(middleware.RequestID())
 	r.Use(middleware.Logger())
 
-	// Serve Swagger UI
-	r.Static("/swagger", "./api-docs/swagger-ui")
-	r.StaticFile("/swagger/swagger.yaml", "./api-docs/swagger.yaml")
+	// Serve Swagger API documentation
+	r.GET("/apidocs/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 
 	// API v1 routes
 	v1 := r.Group("/api/v1")

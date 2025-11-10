@@ -25,6 +25,17 @@ type CreateUserRequest struct {
 	Avatar   string `json:"avatar" binding:"required"`
 }
 
+// CreateUser godoc
+// @Summary Create a new user
+// @Description Creates a new user in the system
+// @Tags users
+// @Accept json
+// @Produce json
+// @Param request body CreateUserRequest true "User creation request"
+// @Success 201 {object} domain.User
+// @Failure 400 {object} map[string]string "Invalid request"
+// @Failure 500 {object} map[string]string "Internal server error"
+// @Router /users [post]
 func (h *UserHandler) CreateUser(c *gin.Context) {
 	var req CreateUserRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -41,6 +52,17 @@ func (h *UserHandler) CreateUser(c *gin.Context) {
 	c.JSON(http.StatusCreated, gin.H{"user": user})
 }
 
+// GetUser godoc
+// @Summary Get user by ID
+// @Description Returns a single user by ID
+// @Tags users
+// @Accept json
+// @Produce json
+// @Param id path string true "User ID"
+// @Success 200 {object} domain.User
+// @Failure 404 {object} map[string]string "User not found"
+// @Failure 500 {object} map[string]string "Internal server error"
+// @Router /users/{id} [get]
 func (h *UserHandler) GetUser(c *gin.Context) {
 	id := c.Param("id")
 	user, err := h.userService.GetUser(c.Request.Context(), id)
@@ -56,6 +78,15 @@ func (h *UserHandler) GetUser(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"user": user})
 }
 
+// ListUsers godoc
+// @Summary List all users
+// @Description Returns a list of all users in the system
+// @Tags users
+// @Accept json
+// @Produce json
+// @Success 200 {array} domain.User
+// @Failure 500 {object} map[string]string "Internal server error"
+// @Router /users [get]
 func (h *UserHandler) ListUsers(c *gin.Context) {
 	users, err := h.userService.ListUsers(c.Request.Context())
 	if err != nil {
